@@ -1,8 +1,2 @@
-import { t as e } from "./rolldown-runtime-COiEfhsA.js";
-var t = e(((e2, t2) => {
-  t2.exports = {};
-}));
-var stdin_default = t();
-export {
-  stdin_default as default
-};
+import{t as e}from"./rolldown-runtime-COiEfhsA.js";var t=e(((e,t)=>{t.exports={}}));export default t();
+//# sourceMappingURL=__vite-browser-external-D2U8RZpp.js.map

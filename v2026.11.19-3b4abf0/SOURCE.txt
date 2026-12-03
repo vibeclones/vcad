@@ -1,3 +1,4 @@
 Built from ecto/vcad at commit 3b4abf0 (packages/app).
 https://github.com/ecto/vcad/tree/3b4abf0/packages/app
-Built with the project's own vite build (the prebuilt WebAssembly kernel committed upstream is used as is). Sign-in, cloud sync and AI features are not configured in this copy.
+Built with the project's own vite build (the prebuilt WebAssembly kernel committed upstream is used as is), with these changes: vite-plugin-top-level-await is taken out of vite.config.ts, VITE_VCAD_RETIREMENT_REDIRECTS=0 keeps the editor, and the kernel preload address in index.html points into this copy.
+Sign-in, cloud sync and AI features are not configured in this copy.

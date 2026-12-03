@@ -1,5 +1,2 @@
-import { t as e } from "./react-Cf1qM0wN.js";
-var t = e((e2) => ({ visible: false, playing: false, timeS: 0, loop: true, speed: 1, show: () => e2({ visible: true }), hide: () => e2({ visible: false, playing: false }), play: () => e2({ playing: true, visible: true }), pause: () => e2({ playing: false }), togglePlay: () => e2((e3) => ({ playing: !e3.playing, visible: true })), seek: (t2) => e2({ timeS: t2, playing: false }), setLoop: (t2) => e2({ loop: t2 }), setSpeed: (t2) => e2({ speed: t2 }) }));
-export {
-  t
-};
+import{t as e}from"./react-Cf1qM0wN.js";var t=e(e=>({visible:!1,playing:!1,timeS:0,loop:!0,speed:1,show:()=>e({visible:!0}),hide:()=>e({visible:!1,playing:!1}),play:()=>e({playing:!0,visible:!0}),pause:()=>e({playing:!1}),togglePlay:()=>e(e=>({playing:!e.playing,visible:!0})),seek:t=>e({timeS:t,playing:!1}),setLoop:t=>e({loop:t}),setSpeed:t=>e({speed:t})}));export{t};
+//# sourceMappingURL=animation-store-DNZpU05T.js.map

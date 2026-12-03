@@ -1,55 +1,4 @@
-import { i as e } from "./rolldown-runtime-COiEfhsA.js";
-import { M as t } from "./three-drei-_EcrAYRL.js";
-import { A as n, D as r, O as i, j as a, k as o } from "./dist-CG_6leuq.js";
-import { X as s } from "./dist-DCVtPzLm.js";
-import { Y as c } from "./three-Dweqhmle.js";
-var l = e(t(), 1);
-function u(e2, t2) {
-  let c2 = s((e3) => e3.bindings), u2 = s((e3) => e3.parameters), d2 = s((e3) => e3.setBinding), f2 = s((e3) => e3.removeBinding), p2 = e2 == null ? null : `${e2}:${t2}`, m2 = p2 ? c2[p2] : void 0, h2 = typeof m2 == `string` ? m2 : null, g2 = (0, l.useMemo)(() => new Set(Object.keys(u2)), [u2]), _2 = (0, l.useCallback)((e3) => {
-    let t3;
-    try {
-      t3 = n(e3);
-    } catch (e4) {
-      return e4 instanceof r ? e4.message : `invalid expression`;
-    }
-    let i2 = [...o(t3)].filter((e4) => !g2.has(e4));
-    if (i2.length > 0) return `unknown parameter${i2.length > 1 ? `s` : ``}: ${i2.join(`, `)}`;
-    try {
-      let e4 = a(u2), n2 = [...o(t3)].filter((t4) => !Number.isFinite(e4[t4]));
-      if (n2.length > 0) return `parameter${n2.length > 1 ? `s` : ``} do not resolve: ${n2.join(`, `)}`;
-    } catch {
-      return `parameters do not resolve (cycle?)`;
-    }
-    return null;
-  }, [g2, u2]), v2 = (0, l.useCallback)((n2) => {
-    e2 != null && (n2 === null ? f2(e2, t2) : d2(e2, t2, n2));
-  }, [e2, t2, d2, f2]);
-  return { expression: h2, resolvedValue: (0, l.useMemo)(() => {
-    if (h2) try {
-      let e3 = a(u2), t3 = i(h2, e3);
-      return Number.isFinite(t3) ? t3 : void 0;
-    } catch {
-      return;
-    }
-  }, [h2, u2]), onBind: g2.size > 0 ? v2 : void 0, validateExpression: _2 };
-}
-function d(e2, t2, n2, r2) {
-  let o2 = null, s2 = { ...t2 };
-  for (let c2 of Object.keys(t2)) {
-    let t3 = r2[`${e2}:${c2}`];
-    if (t3 != null) {
-      if (typeof t3 == `number`) s2[c2] = t3;
-      else try {
-        o2 ?? (o2 = a(n2));
-        let e3 = i(t3, o2);
-        Number.isFinite(e3) && (s2[c2] = e3);
-      } catch {
-      }
-    }
-  }
-  return s2;
-}
-var f = `
+import{i as e}from"./rolldown-runtime-COiEfhsA.js";import{M as t}from"./three-drei-_EcrAYRL.js";import{A as n,D as r,O as i,j as a,k as o}from"./dist-CG_6leuq.js";import{X as s}from"./dist-DCVtPzLm.js";import{Y as c}from"./three-Dweqhmle.js";var l=e(t(),1);function u(e,t){let c=s(e=>e.bindings),u=s(e=>e.parameters),d=s(e=>e.setBinding),f=s(e=>e.removeBinding),p=e==null?null:`${e}:${t}`,m=p?c[p]:void 0,h=typeof m==`string`?m:null,g=(0,l.useMemo)(()=>new Set(Object.keys(u)),[u]),_=(0,l.useCallback)(e=>{let t;try{t=n(e)}catch(e){return e instanceof r?e.message:`invalid expression`}let i=[...o(t)].filter(e=>!g.has(e));if(i.length>0)return`unknown parameter${i.length>1?`s`:``}: ${i.join(`, `)}`;try{let e=a(u),n=[...o(t)].filter(t=>!Number.isFinite(e[t]));if(n.length>0)return`parameter${n.length>1?`s`:``} do not resolve: ${n.join(`, `)}`}catch{return`parameters do not resolve (cycle?)`}return null},[g,u]),v=(0,l.useCallback)(n=>{e!=null&&(n===null?f(e,t):d(e,t,n))},[e,t,d,f]);return{expression:h,resolvedValue:(0,l.useMemo)(()=>{if(h)try{let e=a(u),t=i(h,e);return Number.isFinite(t)?t:void 0}catch{return}},[h,u]),onBind:g.size>0?v:void 0,validateExpression:_}}function d(e,t,n,r){let o=null,s={...t};for(let c of Object.keys(t)){let t=r[`${e}:${c}`];if(t!=null){if(typeof t==`number`)s[c]=t;else try{o??=a(n);let e=i(t,o);Number.isFinite(e)&&(s[c]=e)}catch{}}}return s}var f=`
 // Permutation polynomial
 vec4 permute(vec4 x) {
   return mod(((x * 34.0) + 1.0) * x, 289.0);
@@ -130,7 +79,7 @@ float snoise(vec3 v) {
 float snoise2(vec2 v) {
   return snoise(vec3(v, 0.0));
 }
-`, p = `
+`,p=`
 // Compute triplanar blend weights from world normal
 vec3 triplanarBlend(vec3 normal) {
   vec3 blend = abs(normal);
@@ -153,7 +102,7 @@ float triplanarSample(float valueX, float valueY, float valueZ, vec3 blend) {
 vec3 triplanarSampleVec3(vec3 valueX, vec3 valueY, vec3 valueZ, vec3 blend) {
   return valueX * blend.x + valueY * blend.y + valueZ * blend.z;
 }
-`, m = { key: `brushed-metal`, vertexShader: `
+`,m={key:`brushed-metal`,vertexShader:`
 #include <common>
 #include <logdepthbuf_pars_vertex>
 
@@ -168,7 +117,7 @@ void main() {
 
   #include <logdepthbuf_vertex>
 }
-`, fragmentShader: `
+`,fragmentShader:`
 #include <logdepthbuf_pars_fragment>
 
 ${f}
@@ -237,7 +186,7 @@ void main() {
 
   #include <logdepthbuf_fragment>
 }
-`, uniforms: { uBaseColor: { value: new c(0.8, 0.8, 0.85) }, uMetalness: { value: 0.9 }, uRoughness: { value: 0.3 }, uStreakIntensity: { value: 0.5 }, uStreakScale: { value: 80 }, uEmissive: { value: new c(0, 0, 0) }, uEmissiveIntensity: { value: 0 } } }, h = `
+`,uniforms:{uBaseColor:{value:new c(.8,.8,.85)},uMetalness:{value:.9},uRoughness:{value:.3},uStreakIntensity:{value:.5},uStreakScale:{value:80},uEmissive:{value:new c(0,0,0)},uEmissiveIntensity:{value:0}}},h=`
 // Fractal Brownian Motion - 4 octaves
 float fbm(vec3 p) {
   float value = 0.0;
@@ -272,7 +221,7 @@ float fbm(vec3 p, int octaves) {
 float fbm2(vec2 p) {
   return fbm(vec3(p, 0.0));
 }
-`, g = { key: `wood`, vertexShader: `
+`,g={key:`wood`,vertexShader:`
 #include <common>
 #include <logdepthbuf_pars_vertex>
 
@@ -287,7 +236,7 @@ void main() {
 
   #include <logdepthbuf_vertex>
 }
-`, fragmentShader: `
+`,fragmentShader:`
 #include <logdepthbuf_pars_fragment>
 
 ${f}
@@ -361,7 +310,7 @@ void main() {
 
   #include <logdepthbuf_fragment>
 }
-`, uniforms: { uDarkWood: { value: new c(0.3, 0.2, 0.12) }, uLightWood: { value: new c(0.55, 0.4, 0.28) }, uRingScale: { value: 20 }, uRingDistortion: { value: 0.3 }, uGrainScale: { value: 4 }, uEmissive: { value: new c(0, 0, 0) }, uEmissiveIntensity: { value: 0 } } }, _ = { uDarkWood: new c(0.25, 0.15, 0.1), uLightWood: new c(0.45, 0.3, 0.2) }, v = { uDarkWood: new c(0.5, 0.38, 0.25), uLightWood: new c(0.7, 0.55, 0.38) }, y = { uDarkWood: new c(0.7, 0.6, 0.4), uLightWood: new c(0.9, 0.8, 0.6) }, b = { key: `carbon-fiber`, vertexShader: `
+`,uniforms:{uDarkWood:{value:new c(.3,.2,.12)},uLightWood:{value:new c(.55,.4,.28)},uRingScale:{value:20},uRingDistortion:{value:.3},uGrainScale:{value:4},uEmissive:{value:new c(0,0,0)},uEmissiveIntensity:{value:0}}},_={uDarkWood:new c(.25,.15,.1),uLightWood:new c(.45,.3,.2)},v={uDarkWood:new c(.5,.38,.25),uLightWood:new c(.7,.55,.38)},y={uDarkWood:new c(.7,.6,.4),uLightWood:new c(.9,.8,.6)},b={key:`carbon-fiber`,vertexShader:`
 #include <common>
 #include <logdepthbuf_pars_vertex>
 
@@ -376,7 +325,7 @@ void main() {
 
   #include <logdepthbuf_vertex>
 }
-`, fragmentShader: `
+`,fragmentShader:`
 #include <logdepthbuf_pars_fragment>
 
 ${f}
@@ -452,7 +401,7 @@ void main() {
 
   #include <logdepthbuf_fragment>
 }
-`, uniforms: { uFiberColor: { value: new c(0.08, 0.08, 0.1) }, uResinColor: { value: new c(0.15, 0.15, 0.18) }, uWeaveScale: { value: 40 }, uWeaveContrast: { value: 1.2 }, uEmissive: { value: new c(0, 0, 0) }, uEmissiveIntensity: { value: 0 } } }, x = { key: `concrete`, vertexShader: `
+`,uniforms:{uFiberColor:{value:new c(.08,.08,.1)},uResinColor:{value:new c(.15,.15,.18)},uWeaveScale:{value:40},uWeaveContrast:{value:1.2},uEmissive:{value:new c(0,0,0)},uEmissiveIntensity:{value:0}}},x={key:`concrete`,vertexShader:`
 #include <common>
 #include <logdepthbuf_pars_vertex>
 
@@ -467,7 +416,7 @@ void main() {
 
   #include <logdepthbuf_vertex>
 }
-`, fragmentShader: `
+`,fragmentShader:`
 #include <logdepthbuf_pars_fragment>
 
 ${f}
@@ -547,7 +496,7 @@ void main() {
 
   #include <logdepthbuf_fragment>
 }
-`, uniforms: { uBaseColor: { value: new c(0.6, 0.6, 0.58) }, uAggregateColor: { value: new c(0.5, 0.5, 0.48) }, uPoreScale: { value: 3 }, uAggregateScale: { value: 1.5 }, uRoughness: { value: 0.85 }, uEmissive: { value: new c(0, 0, 0) }, uEmissiveIntensity: { value: 0 } } }, S = { key: `pcb-copper`, vertexShader: `
+`,uniforms:{uBaseColor:{value:new c(.6,.6,.58)},uAggregateColor:{value:new c(.5,.5,.48)},uPoreScale:{value:3},uAggregateScale:{value:1.5},uRoughness:{value:.85},uEmissive:{value:new c(0,0,0)},uEmissiveIntensity:{value:0}}},S={key:`pcb-copper`,vertexShader:`
 #include <common>
 #include <logdepthbuf_pars_vertex>
 
@@ -562,7 +511,7 @@ void main() {
 
   #include <logdepthbuf_vertex>
 }
-`, fragmentShader: `
+`,fragmentShader:`
 #include <logdepthbuf_pars_fragment>
 
 uniform vec3 uBaseColor;
@@ -594,30 +543,5 @@ void main() {
 
   #include <logdepthbuf_fragment>
 }
-`, uniforms: { uBaseColor: { value: new c(0.84, 0.68, 0.37) }, uMetalness: { value: 0.95 }, uRoughness: { value: 0.15 } } }, C = /* @__PURE__ */ new Map([[`brushed-metal`, m], [`wood`, g], [`carbon-fiber`, b], [`concrete`, x], [`pcb-copper`, S]]), w = { aluminum: `brushed-metal`, steel: `brushed-metal`, titanium: `brushed-metal`, walnut: `wood`, oak: `wood`, bamboo: `wood`, "carbon-fiber": `carbon-fiber`, concrete: `concrete`, __pcb_copper__: `pcb-copper` }, T = { walnut: _, oak: v, bamboo: y }, E = { aluminum: { uBaseColor: new c(0.8, 0.8, 0.85), uMetalness: 0.9, uRoughness: 0.3 }, steel: { uBaseColor: new c(0.7, 0.7, 0.72), uMetalness: 0.95, uRoughness: 0.25 }, titanium: { uBaseColor: new c(0.6, 0.6, 0.65), uMetalness: 0.85, uRoughness: 0.4 } };
-function D(e2) {
-  return e2 in w;
-}
-function O(e2) {
-  let t2 = w[e2];
-  if (!t2) return null;
-  let n2 = C.get(t2);
-  if (!n2) return null;
-  let r2 = {};
-  for (let [e3, t3] of Object.entries(n2.uniforms)) r2[e3] = t3.value instanceof c ? { value: t3.value.clone() } : { value: t3.value };
-  if (t2 === `wood` && T[e2]) {
-    let t3 = T[e2];
-    r2.uDarkWood = { value: t3.uDarkWood.clone() }, r2.uLightWood = { value: t3.uLightWood.clone() };
-  }
-  if (t2 === `brushed-metal` && E[e2]) {
-    let t3 = E[e2];
-    r2.uBaseColor = { value: t3.uBaseColor.clone() }, r2.uMetalness = { value: t3.uMetalness }, r2.uRoughness = { value: t3.uRoughness };
-  }
-  return { ...n2, uniforms: r2 };
-}
-export {
-  u as i,
-  D as n,
-  d as r,
-  O as t
-};
+`,uniforms:{uBaseColor:{value:new c(.84,.68,.37)},uMetalness:{value:.95},uRoughness:{value:.15}}},C=new Map([[`brushed-metal`,m],[`wood`,g],[`carbon-fiber`,b],[`concrete`,x],[`pcb-copper`,S]]),w={aluminum:`brushed-metal`,steel:`brushed-metal`,titanium:`brushed-metal`,walnut:`wood`,oak:`wood`,bamboo:`wood`,"carbon-fiber":`carbon-fiber`,concrete:`concrete`,__pcb_copper__:`pcb-copper`},T={walnut:_,oak:v,bamboo:y},E={aluminum:{uBaseColor:new c(.8,.8,.85),uMetalness:.9,uRoughness:.3},steel:{uBaseColor:new c(.7,.7,.72),uMetalness:.95,uRoughness:.25},titanium:{uBaseColor:new c(.6,.6,.65),uMetalness:.85,uRoughness:.4}};function D(e){return e in w}function O(e){let t=w[e];if(!t)return null;let n=C.get(t);if(!n)return null;let r={};for(let[e,t]of Object.entries(n.uniforms))r[e]=t.value instanceof c?{value:t.value.clone()}:{value:t.value};if(t===`wood`&&T[e]){let t=T[e];r.uDarkWood={value:t.uDarkWood.clone()},r.uLightWood={value:t.uLightWood.clone()}}if(t===`brushed-metal`&&E[e]){let t=E[e];r.uBaseColor={value:t.uBaseColor.clone()},r.uMetalness={value:t.uMetalness},r.uRoughness={value:t.uRoughness}}return{...n,uniforms:r}}export{u as i,D as n,d as r,O as t};
+//# sourceMappingURL=shaders-Dfl1kGdy.js.map
