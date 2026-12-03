@@ -9,6 +9,10 @@ on:
         description: "Set to 'yes' to also build older snapshots from the upstream history (thinned to a spread)"
         required: false
         default: ""
+      rebuild:
+        description: "Set to 'yes' to build the hosted snapshots again"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -33,7 +37,9 @@ jobs:
         run: |
           # A snapshot is the last upstream commit that touched the app, named <date>-<short hash>.
           q="repos/$UP/commits?path=$APPDIR"
-          if [ -n "${{ inputs.backfill }}" ]; then
+          if [ -n "${{ inputs.rebuild }}" ]; then
+            find . -maxdepth 1 -type d -name 'v[0-9]*' -printf '%f\n' | sed 's/^v//' | sort -rV > todo.txt
+          elif [ -n "${{ inputs.backfill }}" ]; then
             gh api --paginate "$q&per_page=100" --jq '.[] | {tagName: ((.commit.committer.date[0:10] | gsub("-";".")) + "-" + .sha[0:7]), publishedAt: .commit.committer.date}' | jq -s . > commits.json
             EST_MB=150 python3 scripts/pick.py < commits.json > todo.txt
             jq -r '.[].tagName' commits.json | grep -vxFf todo.txt | while read -r v; do [ -d "v$v" ] || bash scripts/skip.sh add "$v" "Left out because each snapshot is about 150 MB, so we keep a spread across its history rather than all of it."; done || true
@@ -41,8 +47,10 @@ jobs:
             gh api "$q&per_page=1" --jq '.[0] | (.commit.committer.date[0:10] | gsub("-";".")) + "-" + .sha[0:7]' > todo.txt
           fi
           rm -f commits.json
-          grep -v '^$' todo.txt | while read -r ver; do [ -d "v$ver" ] || echo "$ver"; done > todo.new
-          mv todo.new todo.txt
+          if [ -z "${{ inputs.rebuild }}" ]; then
+            grep -v '^$' todo.txt | while read -r ver; do [ -d "v$ver" ] || echo "$ver"; done > todo.new
+            mv todo.new todo.txt
+          fi
           cat todo.txt
           if [ -s todo.txt ]; then echo "NEED=true" >> "$GITHUB_ENV"; fi
 
@@ -56,6 +64,9 @@ jobs:
         env:
           # The app's Rust/WebAssembly kernel is committed to the repo; skip rebuilding it.
           VCAD_WASM_SKIP: "1"
+          # vcad's author shut down their hosted editor on 2026-11-10, and a production build now shows a notice
+          # in its place. This is the project's own switch for keeping the editor.
+          VITE_VCAD_RETIREMENT_REDIRECTS: "0"
         run: |
           git clone --quiet --filter=blob:none "https://github.com/$UP.git" up
           while read -r ver; do
@@ -64,14 +75,27 @@ jobs:
             git -C up clean -fdxq
             git -C up checkout --quiet --force "$sha" || { echo "::warning::could not check out $sha"; echo "::endgroup::"; continue; }
             if [ ! -d "up/$APPDIR" ]; then echo "::warning::$ver has no $APPDIR"; echo "::endgroup::"; continue; fi
-            if (cd up && npm ci --no-audit --no-fund --ignore-scripts \n                && (node scripts/build-changelog.mjs || true) \
+            # With vite-plugin-top-level-await some modules read values before they exist and the page stays blank.
+            # Browsers handle top-level await themselves, so take the plugin out.
+            cfg="up/$APPDIR/vite.config.ts"
+            sed -i -E '/^[[:space:]]*topLevelAwait\(\),[[:space:]]*$/d; s/\[wasm\(\), topLevelAwait\(\)\]/[wasm()]/' "$cfg"
+            if grep -q 'topLevelAwait()' "$cfg"; then echo "::warning::$ver: could not remove vite-plugin-top-level-await"; echo "::endgroup::"; continue; fi
+            if (cd up && npm ci --no-audit --no-fund --ignore-scripts \
+                && (node scripts/build-changelog.mjs || true) \
                 && npx turbo build --filter="@vcad/app^..." \
                 && cd "$APPDIR" && npx vite build --base="/$APP/v$ver/" --outDir "$GITHUB_WORKSPACE/out" --emptyOutDir) && [ -f out/index.html ]; then
+              # The app's build writes the kernel preload as an address at the site root; point it into this copy.
+              sed -i "s#href=\"/assets/vcad_kernel_wasm#href=\"/$APP/v$ver/assets/vcad_kernel_wasm#" out/index.html
+              rm -rf "v$ver"
               mkdir "v$ver"
               cp -a out/. "v$ver/"
               find "v$ver" -name '*.map' -delete
               cp up/LICENSE "v$ver/LICENSE" 2>/dev/null || true
-              printf 'Built from %s at commit %s (%s).\nhttps://github.com/%s/tree/%s/%s\nBuilt with the project'"'"'s own vite build (the prebuilt WebAssembly kernel committed upstream is used as is). Sign-in, cloud sync and AI features are not configured in this copy.\n' "$UP" "$sha" "$APPDIR" "$UP" "$sha" "$APPDIR" > "v$ver/SOURCE.txt"
+              printf '%s\n' \
+                "Built from $UP at commit $sha ($APPDIR)." \
+                "https://github.com/$UP/tree/$sha/$APPDIR" \
+                "Built with the project's own vite build (the prebuilt WebAssembly kernel committed upstream is used as is), with these changes: vite-plugin-top-level-await is taken out of vite.config.ts, VITE_VCAD_RETIREMENT_REDIRECTS=0 keeps the editor, and the kernel preload address in index.html points into this copy." \
+                "Sign-in, cloud sync and AI features are not configured in this copy." > "v$ver/SOURCE.txt"
             else
               echo "::warning::build failed for $ver"
             fi
