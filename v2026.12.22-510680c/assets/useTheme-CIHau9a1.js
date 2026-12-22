@@ -1,0 +1,2 @@
+import{i as e}from"./rolldown-runtime-9C0vUP4u.js";import{M as t}from"./three-drei-O3wy0FiA.js";import{Z as n}from"./dist-C_K3UrKs.js";var r=e(t(),1),i=typeof window<`u`?window.matchMedia(`(prefers-color-scheme: dark)`):null;function a(e){return i?.addEventListener(`change`,e),()=>i?.removeEventListener(`change`,e)}function o(){return i?.matches??!0}function s(){let e=n(e=>e.theme),t=n(e=>e.toggleTheme),i=(0,r.useSyncExternalStore)(a,o,()=>!0);return{theme:e,toggleTheme:t,isDark:e===`system`?i:e===`dark`}}export{s as t};
+//# sourceMappingURL=useTheme-CIHau9a1.js.map

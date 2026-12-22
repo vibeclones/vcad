@@ -1,0 +1,2 @@
+import{i as e}from"./rolldown-runtime-9C0vUP4u.js";import{M as t}from"./three-drei-O3wy0FiA.js";import{G as n,J as r,O as i}from"./dist-C_K3UrKs.js";import{r as a,t as o}from"./electronics-store-l3abL_hC.js";var s=e(t(),1);function c(){let e=o(e=>e.pcbLayers),t=i(e=>e.activeBoardNodeId),c=r(e=>e.document),l=t==null?null:n(c,t);return(0,s.useMemo)(()=>a(e,l),[e,l])}export{c as t};
+//# sourceMappingURL=usePcbLayerConfigs-BEMwLEe_.js.map
