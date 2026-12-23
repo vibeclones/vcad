@@ -1,0 +1,2 @@
+import{t as e}from"./react-CoL7QFa4.js";import{t}from"./middleware-LdbOt4EX.js";import{T as n,w as r}from"./dist-BWhZSRVR.js";var i=e()(t(e=>({locale:`en`,setLocale:t=>{n(t),e({locale:t})}}),{name:`vcad-locale`}));function a(){let e=localStorage.getItem(`vcad-locale`);if(e)try{let t=JSON.parse(e);if(t?.state?.locale){n(t.state.locale),i.setState({locale:t.state.locale});return}}catch{}let t=r();n(t),i.setState({locale:t})}export{i as n,a as t};
+//# sourceMappingURL=locale-store-DE1v0r7J.js.map
