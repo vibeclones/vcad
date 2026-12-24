@@ -1,0 +1,2 @@
+import{i as e}from"./rolldown-runtime-9C0vUP4u.js";import{M as t}from"./three-drei-O3wy0FiA.js";import{t as n}from"./SSRBase.es-Dcz6oiTH.js";import{t as r}from"./Sparkle.es-7OQdhezi.js";var i=e(t(),1),a=i.forwardRef((e,t)=>i.createElement(n,{ref:t,...e,weights:r}));a.displayName=`SparkleIcon`;var o=a;export{o as t};
+//# sourceMappingURL=Sparkle.es-Bww3KsRA.js.map

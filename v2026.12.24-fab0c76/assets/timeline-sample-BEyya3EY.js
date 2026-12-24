@@ -1,0 +1,2 @@
+import{b as e}from"./dist-Cvh9NS2X.js";function t(t,n){let r=new Map;for(let i of t.tracks)i.target.type===`Joint`&&i.keys.length!==0&&r.set(i.target.jointId,e(i,n));return r}function n(e){return!!e?.tracks.some(e=>e.target.type===`Joint`&&e.keys.length>0)}export{t as n,n as t};
+//# sourceMappingURL=timeline-sample-BEyya3EY.js.map
