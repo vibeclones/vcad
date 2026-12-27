@@ -1,0 +1,2 @@
+import{Q as e}from"./dist-DPFvDZCH.js";function t(t){let n=e.getState();n.clearSelection(),t.selectedPartIds.length===1&&t.selectedPartIds[0]?n.select(t.selectedPartIds[0]):t.selectedPartIds.length>1&&n.selectMultiple(t.selectedPartIds),typeof window<`u`&&window.dispatchEvent(new CustomEvent(`vcad:apply-viewer-state`,{detail:t.camera}))}export{t as applyViewerStateHint};
+//# sourceMappingURL=viewer-state-ColTMlhg.js.map
