@@ -1,2 +1,0 @@
-import{i as e}from"./rolldown-runtime-COiEfhsA.js";import{M as t,k as n}from"./three-drei-_EcrAYRL.js";var r=e(t(),1),i=e=>e;function a(e,t=i){let n=r.useSyncExternalStore(e.subscribe,r.useCallback(()=>t(e.getState()),[e,t]),()=>t(e.getInitialState()));return r.useDebugValue(n),n}var o=e=>{let t=n(e),r=e=>a(t,e);return Object.assign(r,t),r},s=(e=>e?o(e):o);export{a as n,s as t};
-//# sourceMappingURL=react-Cf1qM0wN.js.map

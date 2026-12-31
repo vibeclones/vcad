@@ -1,2 +1,0 @@
-import{t as e}from"./react-Cf1qM0wN.js";var t=e(e=>({visible:!1,playing:!1,timeS:0,loop:!0,speed:1,show:()=>e({visible:!0}),hide:()=>e({visible:!1,playing:!1}),play:()=>e({playing:!0,visible:!0}),pause:()=>e({playing:!1}),togglePlay:()=>e(e=>({playing:!e.playing,visible:!0})),seek:t=>e({timeS:t,playing:!1}),setLoop:t=>e({loop:t}),setSpeed:t=>e({speed:t})}));export{t};
-//# sourceMappingURL=animation-store-DNZpU05T.js.map
